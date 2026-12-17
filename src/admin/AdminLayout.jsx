@@ -1,0 +1,8 @@
+import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, Newspaper, Tags, LogOut, ExternalLink, Search } from 'lucide-react';
+export default function AdminLayout(){
+ const nav=useNavigate();const user=JSON.parse(localStorage.getItem('tnd_user')||'{}');
+ function logout(){localStorage.removeItem('tnd_token');localStorage.removeItem('tnd_user');nav('/admin/login');}
+ const links=[['Dashboard','/admin',LayoutDashboard],['Articles','/admin/articles',Newspaper],['Categories','/admin/categories',Tags],['SEO Settings','/admin/seo',Search]];
+ return <div className="min-h-screen bg-neutral-100 md:flex"><aside className="bg-neutral-950 text-white md:w-64 md:min-h-screen p-5"><Link to="/" className="serif text-2xl font-bold">THE NEWS DESK</Link><p className="text-xs text-neutral-500 mt-1 mb-8">CONTENT MANAGEMENT</p><nav className="flex md:flex-col gap-2">{links.map(([name,path,Icon])=><Link key={path} to={path} className="flex items-center gap-3 p-3 rounded hover:bg-neutral-800 text-sm"><Icon size={18}/>{name}</Link>)}</nav><div className="mt-8 pt-5 border-t border-neutral-800 text-xs text-neutral-400">{user.name||'Admin'} · {user.role||''}<button onClick={logout} className="flex items-center gap-2 mt-5 text-white"><LogOut size={16}/> Logout</button><Link to="/" className="flex items-center gap-2 mt-4"><ExternalLink size={15}/> View website</Link></div></aside><div className="flex-1 min-w-0"><header className="bg-white border-b px-5 sm:px-8 py-4 font-semibold">Newsroom / Admin</header><main className="p-4 sm:p-8 max-w-7xl mx-auto"><Outlet/></main></div></div>;
+}

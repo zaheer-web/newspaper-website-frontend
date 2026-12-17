@@ -1,0 +1,8 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api from '../api';
+export default function Login(){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false); const nav=useNavigate();
+ async function submit(e){e.preventDefault();setBusy(true);setError('');try{const r=await api.post('/auth/login',{email,password});localStorage.setItem('tnd_token',r.data.token);localStorage.setItem('tnd_user',JSON.stringify(r.data.user));nav('/admin');}catch(e){setError(e.response?.data?.message||'Unable to sign in');}finally{setBusy(false);}}
+ return <div className="min-h-screen bg-neutral-100 grid place-items-center p-5"><form onSubmit={submit} className="bg-white p-8 sm:p-10 w-full max-w-md shadow-xl border-t-4 border-red-800"><div className="serif text-3xl font-bold text-center">THE NEWS DESK</div><p className="text-center text-neutral-500 text-sm mt-2 mb-8">Sign in to your newsroom</p>{error&&<p className="bg-red-50 text-red-700 p-3 text-sm mb-4">{error}</p>}<label className="text-sm font-semibold">Email</label><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} className="w-full border p-3 mt-1 mb-4 outline-red-700"/><label className="text-sm font-semibold">Password</label><input required type="password" value={password} onChange={e=>setPassword(e.target.value)} className="w-full border p-3 mt-1 mb-6 outline-red-700"/><button disabled={busy} className="w-full bg-red-800 hover:bg-red-900 text-white py-3 font-bold">{busy?'Signing in…':'Sign in'}</button><a href="/" className="block text-center text-xs text-neutral-500 mt-6">← Back to website</a></form></div>;
+}
